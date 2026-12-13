@@ -4,7 +4,7 @@ from python_refresh.seance1 import (
     # Chrono,
     # OffreInvalide,
     # ajouter_tag,
-    # competences_communes,
+    competences_communes,
     compter_mots,
     # construire_url,
     dedoublonner,
@@ -32,3 +32,11 @@ def test_compter_mots_espaces_multiples():
 
 def test_compter_mots_vide():
     assert compter_mots("") == {}
+
+def test_competences_communes():
+    communes, manquantes = competences_communes({"python", "react"}, {"python", "docker", "sql"})
+    assert communes == {"python"}
+    assert manquantes == {"docker", "sql"}
+
+def test_competences_communes_cv_vide():
+    assert competences_communes(set(), {"sql"}) == (set(), {"sql"})

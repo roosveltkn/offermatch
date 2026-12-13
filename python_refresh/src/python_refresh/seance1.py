@@ -7,4 +7,7 @@ def compter_mots(texte: str) -> dict[str, int]:
         compteur[mot] = compteur.get(mot, 0) + 1
     return compteur
 
-print(compter_mots("Python python FastAPI"))
+def competences_communes(cv: set[str], offre: set[str]) -> tuple[set[str], set[str]]:
+    return cv & offre, offre - cv
+
+
