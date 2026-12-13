@@ -13,7 +13,7 @@ from python_refresh.seance1 import (
     # moyenne,
     # normaliser_competences,
     # parse_salaire,
-    # top_n,
+    top_n,
     # toutes_competences,
     # valider_offre,
 )
@@ -40,3 +40,10 @@ def test_competences_communes():
 
 def test_competences_communes_cv_vide():
     assert competences_communes(set(), {"sql"}) == (set(), {"sql"})
+
+def test_top_n_trie_par_score_puis_nom():
+    scores = {"ana": 80, "bob": 95, "cleo": 80, "dan": 60}
+    assert top_n(scores, 3) == [("bob", 95), ("ana", 80), ("cleo", 80)]
+
+def test_top_n_plus_grand_que_la_taille():
+    assert top_n({"a": 1}, 5) == [("a", 1)]
