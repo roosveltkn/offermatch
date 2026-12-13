@@ -8,13 +8,13 @@ from python_refresh.seance1 import (
     compter_mots,
     # construire_url,
     dedoublonner,
-    # index_offres_actives,
+    index_offres_actives,
     # lire_lignes,
     # moyenne,
-    # normaliser_competences,
+    normaliser_competences,
     # parse_salaire,
     top_n,
-    # toutes_competences,
+    toutes_competences,
     # valider_offre,
 )
 
@@ -47,3 +47,21 @@ def test_top_n_trie_par_score_puis_nom():
 
 def test_top_n_plus_grand_que_la_taille():
     assert top_n({"a": 1}, 5) == [("a", 1)]
+
+def test_normaliser_competences():
+    assert normaliser_competences(["  Python ", "", "REACT", "   "]) == ["python", "react"]
+
+def test_index_offres_actives():
+    offres = [
+        {"id": 1, "titre": "Dev Python", "active": True},
+        {"id": 2, "titre": "Dev Java", "active": False},
+        {"id": 3, "titre": "AI Engineer", "active": True},
+    ]
+    assert index_offres_actives(offres) == {1: "Dev Python", 3: "AI Engineer"}
+
+def test_index_offres_sans_cle_active():
+    assert index_offres_actives([{"id": 7, "titre": "X"}]) == {}
+
+def test_toutes_competences():
+    offres = [{"competences": ["Python", "SQL"]}, {"competences": ["python", "Docker"]}, {}]
+    assert toutes_competences(offres) == {"python", "sql", "docker"}
