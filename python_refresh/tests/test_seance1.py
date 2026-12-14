@@ -1,7 +1,7 @@
 from pathlib import Path
 import pytest
 from python_refresh.seance1 import (
-    # Chrono,
+    Chrono,
     OffreInvalide,
     ajouter_tag,
     competences_communes,
@@ -9,7 +9,7 @@ from python_refresh.seance1 import (
     construire_url,
     dedoublonner,
     index_offres_actives,
-    # lire_lignes,
+    lire_lignes,
     moyenne,
     normaliser_competences,
     parse_salaire,
@@ -17,6 +17,27 @@ from python_refresh.seance1 import (
     toutes_competences,
     valider_offre,
 )
+
+def test_chrono_mesure_une_duree():
+    with Chrono() as c:
+        sum(range(10_000))
+    assert c.duree >= 0
+
+def test_chrono_laisse_passer_l_exception():
+    c = Chrono()
+    with pytest.raises(ZeroDivisionError):
+        with c:
+            1 / 0
+    assert c.duree >= 0
+
+def test_lire_lignes(tmp_path: Path):
+    fichier = tmp_path / "cv.txt"
+    fichier.write_text("Python\n\n  React  \n   \nDocker\n", encoding="utf-8")
+    assert lire_lignes(fichier) == ["Python", "React", "Docker"]
+
+def test_lire_lignes_fichier_absent(tmp_path: Path):
+    with pytest.raises(FileNotFoundError):
+        lire_lignes(tmp_path / "absent.txt")
 
 def test_valider_offre_ok():
     offre = valider_offre({"titre": "AI Engineer", "salaire": "800 000 FCFA"})

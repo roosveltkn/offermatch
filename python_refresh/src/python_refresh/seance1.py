@@ -1,4 +1,5 @@
 import re
+from pathlib import Path
 
 def dedoublonner(items: list[str]) -> list[str]:
     return list(dict.fromkeys(items))
@@ -59,4 +60,6 @@ def valider_offre(offre: dict) -> dict:
         raise OffreInvalide(f"Salaire illisible pour l'offre {titre.strip()!r}") from e
     return {"titre": titre.strip(), "salaire": salaire}
 
-print(parse_salaire("Salaire: 3 500 €"))
+def lire_lignes(chemin: Path) -> list[str]:
+    with chemin.open(encoding="utf-8") as f:
+        return [ligne for brut in f if (ligne := brut.strip())]
