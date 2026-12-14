@@ -45,4 +45,18 @@ def parse_salaire(texte: str) -> int:
     if not m:
         raise ValueError("Aucun salaire trouvé dans le texte")
     return int(m.group(1))
+
+class OffreInvalide(Exception):
+    pass
+
+def valider_offre(offre: dict) -> dict:
+    titre = offre.get("titre")
+    if not isinstance(titre, str) or not titre.strip():
+        raise OffreInvalide("Titre absent ou vide")
+    try:
+        salaire = parse_salaire(str(offre.get("salaire", "")))
+    except ValueError as e:
+        raise OffreInvalide(f"Salaire illisible pour l'offre {titre.strip()!r}") from e
+    return {"titre": titre.strip(), "salaire": salaire}
+
 print(parse_salaire("Salaire: 3 500 €"))

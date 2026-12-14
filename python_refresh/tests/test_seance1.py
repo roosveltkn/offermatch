@@ -2,7 +2,7 @@ from pathlib import Path
 import pytest
 from python_refresh.seance1 import (
     # Chrono,
-    # OffreInvalide,
+    OffreInvalide,
     ajouter_tag,
     competences_communes,
     compter_mots,
@@ -15,8 +15,22 @@ from python_refresh.seance1 import (
     parse_salaire,
     top_n,
     toutes_competences,
-    # valider_offre,
+    valider_offre,
 )
+
+def test_valider_offre_ok():
+    offre = valider_offre({"titre": "AI Engineer", "salaire": "800 000 FCFA"})
+    assert offre == {"titre": "AI Engineer", "salaire": 800000}
+
+def test_valider_offre_sans_titre():
+    with pytest.raises(OffreInvalide):
+        valider_offre({"titre": "  ", "salaire": "1000"})
+
+def test_valider_offre_salaire_invalide_garde_la_cause():
+    with pytest.raises(OffreInvalide) as exc:
+        valider_offre({"titre": "Dev", "salaire": "à négocier"})
+    assert isinstance(exc.value.__cause__, ValueError)
+
 
 @pytest.mark.parametrize(
     "texte, attendu",
