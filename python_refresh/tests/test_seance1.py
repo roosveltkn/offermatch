@@ -3,7 +3,7 @@ import pytest
 from python_refresh.seance1 import (
     # Chrono,
     # OffreInvalide,
-    # ajouter_tag,
+    ajouter_tag,
     competences_communes,
     compter_mots,
     construire_url,
@@ -17,6 +17,14 @@ from python_refresh.seance1 import (
     toutes_competences,
     # valider_offre,
 )
+
+def test_ajouter_tag_pas_de_liste_partagee():
+    assert ajouter_tag("python") == ["python"]
+    assert ajouter_tag("react") == ["react"]
+
+def test_ajouter_tag_liste_fournie():
+    tags = ["sql"]
+    assert ajouter_tag("python", tags) == ["sql", "python"]
 
 def test_construire_url_trie_et_ignore_none():
     url = construire_url("https://api.test/offres", ville="Douala", contrat="cdi", salaire_min=None)

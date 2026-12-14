@@ -32,4 +32,9 @@ def construire_url(base: str, **params: str | None) -> str:
     query = "&".join(f"{k}={v}" for k, v in sorted(params.items()) if v is not None)
     return f"{base}?{query}" if query else base
 
+def ajouter_tag(tag: str, tags: list[str] | None = None) -> list[str]:
+    if tags is None:
+        tags = []
+    tags.append(tag)
+    return tags
 print(construire_url("https://api.test/offres"))
