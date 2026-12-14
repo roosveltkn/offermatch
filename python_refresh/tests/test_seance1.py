@@ -60,7 +60,10 @@ def test_valider_offre_salaire_invalide_garde_la_cause():
 def test_parse_salaire(texte, attendu):
     assert parse_salaire(texte) == attendu
 
-@pytest.mark.parametrize("texte", ["", "à négocier", "FCFA"])
+@pytest.mark.parametrize("texte", [
+    "", "à négocier", "FCFA",
+    "2 ans d'expérience", "450 000 ou 500 000", "450000-500000",
+])
 def test_parse_salaire_invalide(texte):
     with pytest.raises(ValueError):
         parse_salaire(texte)

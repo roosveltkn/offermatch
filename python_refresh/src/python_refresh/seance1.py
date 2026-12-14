@@ -43,10 +43,10 @@ def ajouter_tag(tag: str, tags: list[str] | None = None) -> list[str]:
     return tags
 
 def parse_salaire(texte: str) -> int:
-    m = re.search(r"(\d+)", texte.replace(" ", ""))
+    m = re.fullmatch(r"\s*(\d+(?:\s\d+)*)\s*(?:fcfa)?\s*", texte, re.IGNORECASE)
     if not m:
-        raise ValueError("Aucun salaire trouvé dans le texte")
-    return int(m.group(1))
+        raise ValueError(f"Salaire invalide : {texte!r}")
+    return int("".join(m.group(1).split()))
 
 class OffreInvalide(Exception):
     pass
