@@ -6,17 +6,25 @@ from python_refresh.seance1 import (
     # ajouter_tag,
     competences_communes,
     compter_mots,
-    # construire_url,
+    construire_url,
     dedoublonner,
     index_offres_actives,
     # lire_lignes,
-    # moyenne,
+    moyenne,
     normaliser_competences,
     # parse_salaire,
     top_n,
     toutes_competences,
     # valider_offre,
 )
+
+def test_construire_url_trie_et_ignore_none():
+    url = construire_url("https://api.test/offres", ville="Douala", contrat="cdi", salaire_min=None)
+    assert url == "https://api.test/offres?contrat=cdi&ville=Douala"
+
+def test_construire_url_sans_parametre():
+    assert construire_url("https://api.test/offres") == "https://api.test/offres"
+
 
 def test_dedoublonner_garde_l_ordre():
     assert dedoublonner(["python", "react", "python", "docker"]) == ["python", "react", "docker"]
@@ -65,3 +73,14 @@ def test_index_offres_sans_cle_active():
 def test_toutes_competences():
     offres = [{"competences": ["Python", "SQL"]}, {"competences": ["python", "Docker"]}, {}]
     assert toutes_competences(offres) == {"python", "sql", "docker"}
+
+
+def test_moyenne():
+    assert moyenne(10, 12, 14) == 12
+
+def test_moyenne_un_seul_argument():
+    assert moyenne(7.5) == 7.5
+
+def test_moyenne_sans_argument():
+    with pytest.raises(ValueError):
+        moyenne()

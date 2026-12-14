@@ -23,4 +23,13 @@ def index_offres_actives(offres: list[dict]) -> dict[int, str]:
 def toutes_competences(offres: list[dict]) -> set[str]:
     return {c.lower() for o in offres for c in o.get("competences", [])}
 
-print(normaliser_competences(["  Python ", "", "REACT", "   "]))
+def moyenne(*notes: float) -> float:
+    if not notes:
+        raise ValueError("Aucune note fournie")
+    return sum(notes) / len(notes)
+
+def construire_url(base: str, **params: str | None) -> str:
+    query = "&".join(f"{k}={v}" for k, v in sorted(params.items()) if v is not None)
+    return f"{base}?{query}" if query else base
+
+print(construire_url("https://api.test/offres"))
