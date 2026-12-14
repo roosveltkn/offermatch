@@ -12,11 +12,23 @@ from python_refresh.seance1 import (
     # lire_lignes,
     moyenne,
     normaliser_competences,
-    # parse_salaire,
+    parse_salaire,
     top_n,
     toutes_competences,
     # valider_offre,
 )
+
+@pytest.mark.parametrize(
+    "texte, attendu",
+    [("450000", 450000), ("450 000 FCFA", 450000), (" 1 200 000 fcfa ", 1200000)],
+)
+def test_parse_salaire(texte, attendu):
+    assert parse_salaire(texte) == attendu
+
+@pytest.mark.parametrize("texte", ["", "à négocier", "FCFA"])
+def test_parse_salaire_invalide(texte):
+    with pytest.raises(ValueError):
+        parse_salaire(texte)
 
 def test_ajouter_tag_pas_de_liste_partagee():
     assert ajouter_tag("python") == ["python"]

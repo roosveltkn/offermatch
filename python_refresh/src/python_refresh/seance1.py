@@ -1,3 +1,5 @@
+import re
+
 def dedoublonner(items: list[str]) -> list[str]:
     return list(dict.fromkeys(items))
 
@@ -37,4 +39,10 @@ def ajouter_tag(tag: str, tags: list[str] | None = None) -> list[str]:
         tags = []
     tags.append(tag)
     return tags
-print(construire_url("https://api.test/offres"))
+
+def parse_salaire(texte: str) -> int:
+    re.match = re.search(r"(\d+)", texte.replace(" ", ""))
+    if not re.match:
+        raise ValueError("Aucun salaire trouvé dans le texte")
+    return int(re.match.group(1))
+print(parse_salaire("Salaire: 3 500 €"))
