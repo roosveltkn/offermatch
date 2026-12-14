@@ -1,4 +1,5 @@
 import re
+import time
 from pathlib import Path
 
 def dedoublonner(items: list[str]) -> list[str]:
@@ -63,3 +64,16 @@ def valider_offre(offre: dict) -> dict:
 def lire_lignes(chemin: Path) -> list[str]:
     with chemin.open(encoding="utf-8") as f:
         return [ligne for brut in f if (ligne := brut.strip())]
+
+class Chrono:
+    def __init__(self) -> None:
+        self.duree: float = 0.0
+        self._debut: float = 0.0
+
+    def __enter__(self) -> "Chrono":
+        self._debut = time.perf_counter()
+        return self
+
+    def __exit__(self, exc_type, exc, tb) -> bool:
+        self.duree = time.perf_counter() - self._debut
+        return False
