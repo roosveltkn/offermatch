@@ -1,6 +1,7 @@
 import re
 import time
 from pathlib import Path
+from typing import TypedDict
 
 def dedoublonner(items: list[str]) -> list[str]:
     return list(dict.fromkeys(items))
@@ -21,10 +22,23 @@ def top_n(scores: dict[str, int], n: int) -> list[tuple[str, int]]:
 def normaliser_competences(brut: list[str]) -> list[str]:
     return [s for m in brut if (s := m.strip().lower())]
 
-def index_offres_actives(offres: list[dict]) -> dict[int, str]:
+class OffreBrute(TypedDict, total=False):
+    id: int
+    titre: str
+    active: bool
+    competences: list[str]
+    salaire: int
+
+
+class OffreValidee(TypedDict):
+    titre: str
+    salaire: int
+
+
+def index_offres_actives(offres: list[OffreBrute]) -> dict[int, str]:
     return {o["id"]: o["titre"] for o in offres if o.get("active") is True}
 
-def toutes_competences(offres: list[dict]) -> set[str]:
+def toutes_competences(offres: list[OffreBrute]) -> set[str]:
     return {c.lower() for o in offres for c in o.get("competences", [])}
 
 def moyenne(*notes: float) -> float:
@@ -51,7 +65,7 @@ def parse_salaire(texte: str) -> int:
 class OffreInvalide(Exception):
     pass
 
-def valider_offre(offre: dict) -> dict:
+def valider_offre(offre: dict[str, object]) -> OffreValidee:
     titre = offre.get("titre")
     if not isinstance(titre, str) or not titre.strip():
         raise OffreInvalide("Titre absent ou vide")
