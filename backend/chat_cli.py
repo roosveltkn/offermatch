@@ -44,8 +44,11 @@ def main() -> None:
         except anthropic.APIConnectionError:
             print("Erreur : problème de connexion à l'API. Vérifie ta connexion.")
             continue
-        except anthropic.APIStatusError:
-            print("Erreur : problème côté serveur. Réessaie plus tard.")
+        except anthropic.APIStatusError as e:
+            print(
+                f"Code ${e.status_code} :"
+                f"Message:  ${e.message}"
+            )
             continue
         print(f"Assistant > {texte_reponse(msg)}")
         if msg.stop_reason == "max_tokens":
