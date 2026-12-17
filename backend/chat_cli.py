@@ -46,8 +46,7 @@ def main() -> None:
             continue
         except anthropic.APIStatusError as e:
             print(
-                f"Code ${e.status_code} :"
-                f"Message:  ${e.message}"
+                f"Code {e.status_code} : {e.message}"
             )
             continue
         print(f"Assistant > {texte_reponse(msg)}")
