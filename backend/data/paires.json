@@ -1,0 +1,20 @@
+[
+  {
+    "id": "fort",
+    "attendu": "fort",
+    "cv": "Aïcha N., développeuse frontend, 4 ans d'expérience. React et Next.js depuis 2022, TypeScript au quotidien, tests avec Vitest et Playwright. A refait le tableau de bord d'une fintech à Douala (Next.js, React Query), temps de chargement divisé par deux. Anglais professionnel.",
+    "offre": "Développeur frontend React (H/F), Douala, CDI. Missions : faire évoluer notre application web Next.js. Requis : 3 ans d'expérience en React, TypeScript, tests automatisés. Apprécié : React Query, notions d'accessibilité."
+  },
+  {
+    "id": "moyen",
+    "attendu": "moyen",
+    "cv": "Junior B., développeur backend Python, 2 ans d'expérience. Django et Django REST Framework, PostgreSQL, Docker. A construit l'API d'une application de livraison à Yaoundé. Bases de JavaScript, jamais travaillé avec React en production.",
+    "offre": "Développeur full stack (H/F), remote depuis le Cameroun. Stack : React + TypeScript côté front, Django REST Framework côté back, PostgreSQL. Requis : 3 ans d'expérience, maîtrise de React et de DRF, CI/CD."
+  },
+  {
+    "id": "faible",
+    "attendu": "faible",
+    "cv": "Paul M., comptable, 6 ans d'expérience en cabinet. Sage, Excel avancé (tableaux croisés, macros VBA), déclarations fiscales. Formation en ligne d'initiation à Python terminée en 2026.",
+    "offre": "Ingénieur DevOps (H/F), Douala. Requis : 3 ans d'expérience en Kubernetes et Terraform, AWS ou GCP, pipelines CI/CD (GitHub Actions), supervision avec Prometheus et Grafana. Astreintes une semaine par mois."
+  }
+]
