@@ -83,7 +83,7 @@ def analyze(
     system: str,
     cv: str,
     offre: str,
-    max_tokens: int = 2048,
+    max_tokens: int = 4096,
     contraindre: bool = True,
 ) -> Analyse:
     """Analyse une paire CV / offre et renvoie un MatchReport validé.
